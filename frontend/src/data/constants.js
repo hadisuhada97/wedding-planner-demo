@@ -75,3 +75,23 @@ export const EVENT_TYPES = {
 };
 
 export const RUNDOWN_SESSIONS = ["Persiapan", "Akad", "Resepsi"];
+
+export const SESERAHAN_GROUPS = ["Ibadah", "Busana", "Kecantikan", "Aksesori", "Makanan", "Lainnya"];
+
+export const KONSEP_DEFS = [
+  { key: "adat", title: "Adat & budaya", icon: "landmark", options: ["Jawa", "Sunda", "Minang", "Batak", "Bugis", "Betawi", "Nasional modern"] },
+  { key: "tema", title: "Tema & gaya", icon: "sparkles", options: ["Rustic", "Klasik elegan", "Modern minimalis", "Garden party", "Bohemian", "Tradisional"] },
+  { key: "warna", title: "Palet warna", icon: "palette", options: ["Sage & krem", "Dusty rose & emas", "Navy & putih", "Terracotta", "Putih & hijau"] },
+  { key: "waktu", title: "Waktu acara", icon: "sun", options: ["Pagi (akad + resepsi siang)", "Siang", "Sore", "Malam"] },
+  { key: "lokasi", title: "Jenis lokasi", icon: "venue", options: ["Gedung / ballroom", "Outdoor taman", "Rumah", "Masjid + gedung", "Hotel"] },
+  { key: "format", title: "Format resepsi", icon: "users", options: ["Standing party", "Duduk (round table)", "Semi standing"] },
+  { key: "busanaAkad", title: "Busana akad", icon: "shirt", options: ["Kebaya putih", "Adat lengkap", "Gaun syar'i", "Jas & beskap"] },
+  { key: "busanaResepsi", title: "Busana resepsi", icon: "shirt", options: ["Adat", "Gaun internasional", "Kebaya modern"] },
+  { key: "katering", title: "Gaya katering", icon: "utensils", options: ["Prasmanan", "Gubukan", "Prasmanan + gubukan", "Nasi kotak"] },
+  { key: "dekor", title: "Dekorasi pelaminan", icon: "flower", options: ["Bunga segar", "Bunga artifisial", "Minimalis kayu", "Adat"] },
+  { key: "hiburan", title: "Hiburan", icon: "music", options: ["Band akustik", "Organ tunggal", "Gamelan / tradisional", "Playlist DJ"] },
+  { key: "undangan", title: "Undangan", icon: "mail", options: ["Undangan digital", "Cetak + digital", "Cetak premium"] },
+  { key: "souvenir", title: "Souvenir", icon: "gift", options: ["Tanaman kecil", "Barang guna (tumbler, handuk)", "Makanan", "Donasi atas nama tamu"] },
+  { key: "dokumentasi", title: "Dokumentasi", icon: "camera", options: ["Foto saja", "Foto + video highlight", "Foto + video + drone", "Live streaming"] },
+  { key: "dresscode", title: "Dress code tamu", icon: "tag", options: ["Bebas rapi", "Warna senada", "Batik", "Adat"] },
+];

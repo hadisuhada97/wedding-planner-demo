@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { buildState, defaultRundown } from "@/data/seed";
+import { buildState, defaultKonsep, defaultRundown, defaultSeserahan } from "@/data/seed";
 import { STORAGE_KEY } from "@/data/constants";
 import { derive } from "@/store/selectors";
 import { toISO, uid } from "@/lib/format";
@@ -10,6 +10,9 @@ const load = () => {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (s && !s.rundown) s.rundown = defaultRundown();
+    if (s && s.seserahan && !s.seserahan.some((x) => "estimate" in x)) s.seserahan = defaultSeserahan();
+    if (s && !s.konsep) s.konsep = defaultKonsep(s.konsepDone > 0);
+    if (s && !s.seserahanCategoryId) s.seserahanCategoryId = "mahar";
     return s;
   } catch {
     return null;
@@ -36,6 +39,24 @@ const makeActions = (setState) => {
     events: list("events"),
     rundown: list("rundown"),
     resetRundown: () => patch("rundown", () => defaultRundown()),
+    seserahan: list("seserahan"),
+    setSeserahanCategory: (id) => setState((s) => ({ ...s, seserahanCategoryId: id })),
+    buySeserahan: (item, { price, date, by, method }) =>
+      setState((s) => {
+        const txId = uid();
+        return {
+          ...s,
+          seserahan: s.seserahan.map((x) => (x.id === item.id ? { ...x, bought: true, price, txId } : x)),
+          transactions: [{ id: txId, type: "pay", amount: price, categoryId: s.seserahanCategoryId, date, by, method, note: `Seserahan: ${item.name}` }, ...s.transactions],
+        };
+      }),
+    unbuySeserahan: (item) =>
+      setState((s) => ({
+        ...s,
+        seserahan: s.seserahan.map((x) => (x.id === item.id ? { ...x, bought: false, price: 0, txId: null } : x)),
+        transactions: s.transactions.filter((t) => t.id !== item.txId),
+      })),
+    setKonsep: (key, value) => patch("konsep", (k) => ({ ...k, [key]: value })),
     chooseVendor: (v) =>
       patch("vendors", (a) =>
         a.map((x) => (x.id === v.id ? { ...x, status: "dipilih" } : x.categoryId === v.categoryId && x.status !== "kandidat" ? { ...x, status: "kandidat" } : x)),

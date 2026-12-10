@@ -61,6 +61,7 @@ export function derive(state) {
     guestsPending: guests.filter((g) => g.rsvp === "pending").length,
     upcoming: events.filter((e) => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)),
     seserahanBought: seserahan.filter((s) => s.bought).length,
+    konsepDone: Object.values(state.konsep || {}).filter((k) => k?.choice).length,
     catName: (id) => categories.find((c) => c.id === id)?.name || "Umum",
   };
 }

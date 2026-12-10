@@ -86,7 +86,18 @@ const RUNDOWN = [
 export const defaultRundown = () =>
   RUNDOWN.map(([session, time, duration, title, pic, location]) => ({ id: uid(), session, time, duration, title, pic, location, note: "" }));
 
-const SESERAHAN = ["Seperangkat alat salat", "Al-Qur'an", "Kebaya", "Tas", "Sepatu", "Parfum", "Skincare set", "Make up set", "Jam tangan", "Perhiasan", "Kue tradisional", "Buah-buahan", "Mukena", "Dompet"];
+const SESERAHAN = [
+  ["Seperangkat alat salat", "Ibadah", 450e3], ["Al-Qur'an & sajadah", "Ibadah", 250e3], ["Mukena", "Ibadah", 350e3],
+  ["Kebaya / kain", "Busana", 1.2e6], ["Tas", "Busana", 650e3], ["Sepatu", "Busana", 550e3], ["Dompet", "Busana", 300e3],
+  ["Parfum", "Kecantikan", 600e3], ["Skincare set", "Kecantikan", 750e3], ["Make up set", "Kecantikan", 700e3],
+  ["Jam tangan", "Aksesori", 900e3], ["Perhiasan", "Aksesori", 1.5e6],
+  ["Kue tradisional", "Makanan", 400e3], ["Buah-buahan", "Makanan", 300e3],
+];
+
+export const defaultSeserahan = () =>
+  SESERAHAN.map(([name, category, estimate]) => ({ id: uid(), name, category, estimate, price: 0, bought: false, note: "", txId: null }));
+
+export const defaultKonsep = (sample) => (sample ? { warna: { choice: "Sage & krem", note: "Aksen emas di pelaminan" } } : {});
 
 const buildTasks = (wedding, monthsLeft, sample) => {
   const factor = Math.min(1, monthsLeft / 12);
@@ -119,8 +130,9 @@ export function buildState({ mode, profile: input }) {
     mode, profile, categories,
     transactions: sample ? sampleTransactions() : initial,
     tasks: buildTasks(wedding, monthsLeft, sample),
-    seserahan: SESERAHAN.map((name) => ({ id: uid(), name, bought: false })),
-    konsepDone: sample ? 1 : 0,
+    seserahan: defaultSeserahan(),
+    seserahanCategoryId: "mahar",
+    konsep: defaultKonsep(sample),
     rundown: defaultRundown(),
     invitationStatus: "Draf",
     ...extras,
