@@ -27,11 +27,6 @@ const sampleTransactions = () =>
     note: type === "pay" ? PAY_NOTES[categoryId] : "",
   }));
 
-const nextDay = (day) => {
-  const t = new Date();
-  const d = new Date(t.getFullYear(), t.getMonth(), day);
-  return toISO(d < new Date(t.getFullYear(), t.getMonth(), t.getDate()) ? new Date(t.getFullYear(), t.getMonth() + 1, day) : d);
-};
 
 const sampleExtras = () => ({
   installments: [
@@ -39,10 +34,10 @@ const sampleExtras = () => ({
     { id: uid(), name: "Termin katering", amount: 4.5e6, day: 19, categoryId: "katering", paidMonths: [] },
   ],
   events: [
-    { id: uid(), title: "Setor tabungan bulanan", date: toISO(addDays(new Date(), 3)), type: "tabungan" },
-    { id: uid(), title: "Bayar cicilan · Cicilan gaun & rias", date: nextDay(14), type: "cicilan" },
-    { id: uid(), title: "Survey dekorasi di Bloom & Co", date: toISO(addDays(new Date(), 6)), type: "vendor" },
-    { id: uid(), title: "Test food di Dapur Nusantara", date: toISO(addDays(new Date(), 24)), type: "vendor" },
+    { id: uid(), title: "Setor tabungan bulanan", date: toISO(addDays(new Date(), 3)), type: "tabungan", time: "19:00", location: "", note: "Transfer ke rekening bersama" },
+    { id: uid(), title: "Survey dekorasi di Bloom & Co", date: toISO(addDays(new Date(), 6)), type: "vendor", time: "10:00", location: "Bloom & Co, Jl. Kemang Raya 21", note: "Bawa foto referensi pelaminan" },
+    { id: uid(), title: "Lamaran keluarga besar", date: toISO(addDays(new Date(), 12)), type: "keluarga", time: "16:00", location: "Rumah keluarga Rina", note: "Seserahan sementara" },
+    { id: uid(), title: "Test food di Dapur Nusantara", date: toISO(addDays(new Date(), 24)), type: "vendor", time: "13:00", location: "Dapur Nusantara, Bekasi", note: "" },
   ],
   vendors: [
     ["Graha Sakinah", "venue", 32e6, 9e6, "dipilih", "0812-3456-7781", "Kapasitas 500, termasuk AC & parkir"],
@@ -69,6 +64,27 @@ const sampleExtras = () => ({
     ["Pak Hendra Wijaya", "A", "Kantor", 2, "tidak"], ["Dewi Kartika", "B", "Kantor", 1, "hadir"],
   ].map(([name, side, group, count, rsvp]) => ({ id: uid(), name, side, group, count, rsvp, phone: "" })),
 });
+
+const RUNDOWN = [
+  ["Persiapan", "05:00", 60, "Rias pengantin wanita", "MUA Rumah Kebaya Sekar", "Kamar rias"],
+  ["Persiapan", "06:00", 30, "Rias pengantin pria", "MUA Rumah Kebaya Sekar", "Kamar rias"],
+  ["Persiapan", "06:30", 45, "Foto & video persiapan", "Lensa Cerita Studio", "Kamar rias"],
+  ["Akad", "07:30", 30, "Keluarga & tamu akad tiba", "Among tamu · Sepupu Dimas", "Lobby Graha Sakinah"],
+  ["Akad", "08:00", 15, "Pembukaan & pembacaan ayat suci", "MC Bang Reza", "Ruang akad"],
+  ["Akad", "08:15", 30, "Ijab kabul", "Penghulu KUA", "Ruang akad"],
+  ["Akad", "08:45", 15, "Sungkeman kepada orang tua", "Keluarga inti", "Ruang akad"],
+  ["Akad", "09:00", 30, "Foto keluarga akad", "Lensa Cerita Studio", "Pelaminan"],
+  ["Resepsi", "10:30", 30, "Pengantin ganti busana resepsi", "MUA Rumah Kebaya Sekar", "Kamar rias"],
+  ["Resepsi", "11:00", 15, "Kirab pengantin masuk", "WO & keluarga", "Ballroom"],
+  ["Resepsi", "11:15", 15, "Sambutan keluarga & doa", "Om Bambang Santoso", "Panggung"],
+  ["Resepsi", "11:30", 120, "Makan siang & salam-salaman", "Dapur Nusantara Catering", "Ballroom"],
+  ["Resepsi", "13:30", 15, "Lempar bunga", "MC Bang Reza", "Panggung"],
+  ["Resepsi", "13:45", 30, "Foto bersama tamu & sahabat", "Lensa Cerita Studio", "Pelaminan"],
+  ["Resepsi", "14:15", 30, "Penutupan & tamu pulang", "MC Bang Reza", "Ballroom"],
+];
+
+export const defaultRundown = () =>
+  RUNDOWN.map(([session, time, duration, title, pic, location]) => ({ id: uid(), session, time, duration, title, pic, location, note: "" }));
 
 const SESERAHAN = ["Seperangkat alat salat", "Al-Qur'an", "Kebaya", "Tas", "Sepatu", "Parfum", "Skincare set", "Make up set", "Jam tangan", "Perhiasan", "Kue tradisional", "Buah-buahan", "Mukena", "Dompet"];
 
@@ -105,6 +121,7 @@ export function buildState({ mode, profile: input }) {
     tasks: buildTasks(wedding, monthsLeft, sample),
     seserahan: SESERAHAN.map((name) => ({ id: uid(), name, bought: false })),
     konsepDone: sample ? 1 : 0,
+    rundown: defaultRundown(),
     invitationStatus: "Draf",
     ...extras,
   };

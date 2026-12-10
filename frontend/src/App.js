@@ -13,6 +13,8 @@ import Lainnya from "@/pages/Lainnya";
 import ComingSoon from "@/pages/ComingSoon";
 import Vendor from "@/pages/Vendor";
 import Tamu from "@/pages/Tamu";
+import Kalender from "@/pages/Kalender";
+import Rundown from "@/pages/Rundown";
 
 function App() {
   return (
@@ -29,6 +31,8 @@ function App() {
             <Route path="lainnya" element={<Lainnya />} />
             <Route path="fitur/vendor" element={<Vendor />} />
             <Route path="fitur/tamu" element={<Tamu />} />
+            <Route path="fitur/kalender" element={<Kalender />} />
+            <Route path="fitur/rundown" element={<Rundown />} />
             <Route path="fitur/:slug" element={<ComingSoon />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

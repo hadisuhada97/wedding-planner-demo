@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { buildState } from "@/data/seed";
+import { buildState, defaultRundown } from "@/data/seed";
 import { STORAGE_KEY } from "@/data/constants";
 import { derive } from "@/store/selectors";
 import { toISO, uid } from "@/lib/format";
@@ -8,7 +8,9 @@ const Ctx = createContext(null);
 
 const load = () => {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && !s.rundown) s.rundown = defaultRundown();
+    return s;
   } catch {
     return null;
   }
@@ -31,6 +33,9 @@ const makeActions = (setState) => {
     installments: list("installments"),
     vendors: list("vendors"),
     guests: list("guests"),
+    events: list("events"),
+    rundown: list("rundown"),
+    resetRundown: () => patch("rundown", () => defaultRundown()),
     chooseVendor: (v) =>
       patch("vendors", (a) =>
         a.map((x) => (x.id === v.id ? { ...x, status: "dipilih" } : x.categoryId === v.categoryId && x.status !== "kandidat" ? { ...x, status: "kandidat" } : x)),

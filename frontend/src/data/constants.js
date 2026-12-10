@@ -63,3 +63,15 @@ export const SCALES = [
 export const WEEK_LABELS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 export const METHODS = ["Transfer", "Tunai", "E-wallet", "Emas"];
 export const STORAGE_KEY = "berdua-demo-v1";
+
+export const EVENT_TYPES = {
+  tabungan: { label: "Tabungan", color: "#6E8B6B" },
+  cicilan: { label: "Cicilan", color: "#B0912F" },
+  vendor: { label: "Vendor", color: "#3F5F7F" },
+  keluarga: { label: "Keluarga", color: "#6B5585" },
+  tugas: { label: "Tenggat tugas", color: "#A86B6B" },
+  harih: { label: "Hari-H", color: "#8C4A4D" },
+  lainnya: { label: "Lainnya", color: "#7A6D68" },
+};
+
+export const RUNDOWN_SESSIONS = ["Persiapan", "Akad", "Resepsi"];
