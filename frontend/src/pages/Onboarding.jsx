@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
 import { useStore } from "@/store/AppStore";
@@ -12,6 +12,10 @@ const STEPS = [StepNames, StepScale, StepBudget, StepSaving, StepShare];
 export default function Onboarding() {
   const { actions } = useStore();
   const navigate = useNavigate();
+  const location = useLocation();
+  useEffect(() => {
+    if (location.state?.reset) actions.reset();
+  }, [location.state, actions]);
   const [step, setStep] = useState(0);
   const [f, setF] = useState({
     nameA: "", nameB: "", months: 12, weddingDate: toISO(addDays(new Date(), 365)),

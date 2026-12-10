@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only E2E test of the Berdua demo (localStorage, no backend), run with Playwright on mobile 390px and desktop 1440px. Passed: Start chooser, sample data load, the 5-step custom onboarding (validation, months chips, scale, budget minimum, initial saving, share slider, back button keeps entered values), Home (live countdown ticking, journey card stage 1/7 with next task, guide dialog, week card, Perlu perhatian 4/3/2, agenda, links from the feature grid to ComingSoon), Budget (Rp 150 jt / Rp 44,5 jt 30% / Rp 8.800.000 / 12 bulan / A Rp 5.050.000 & B Rp 3.750.000, adding/editing/deleting a category updates the target, share slider updates the split, redistributing the total), Tabungan (Rp 44.500.000, 18 mutasi, Menabung/Membayar dialogs with amount required, Bayar on a cicilan marks it Lunas and adds a payment, adding a cicilan, category filter, delete with Batalkan undo, Lihat semua), Checklist (3/16, filter counts, stage tabs, toggling a task updates counts and the Home journey (moves to stage 2), adding a task with a past date shows 'Terlewat 5 hari', editing and deleting a task), Lainnya (profile edit shows on Home including the hashtag, locked items show a toast), demo-bar Keluar and Keluar akun clear localStorage and return to '/', /app/* sends you to '/' when there is no data, header reset reloads the sample, bell popover lists reminders, and data survives a reload. One real bug: 'Atur Ulang Rencana' lands on '/' instead of '/mulai'. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Lainnya > Atur Ulang Rencana (PlanTile plan-reset)", "issue": "Clicking it clears the data but goes to '/' (start chooser) instead of '/mulai' onboarding. Seen on mobile and desktop. Cause: actions.reset() sets state=null, so AppShell (still mounted at /app/lainnya) renders <Navigate to='/' replace/>, which overrides navigate('/mulai'). Fix: navigate('/mulai') first and reset afterwards (e.g. Onboarding calls actions.reset() on mount when it gets a ?reset flag), or reset inside a setTimeout after navigating, or make the AppShell guard ignore this case.", "selector": "[data-testid='plan-reset']", "priority": "HIGH"}
+    ],
+    "integration_issues": [
+      {"flow": "Onboarding months chip vs months shown", "issue": "Picking '6 bln' sets the date 183 days ahead, but StepShare/Budget show 'selama 7 bulan' (monthsUntil uses ceil(daysUntil/30.44) = ceil(6.01)). The per-month number is then based on 7 months instead of 6. Use Math.round or derive the date from the months value.", "affected_selectors": ["[data-testid='onboarding-months-6']", "[data-testid='onboarding-per-month']"]},
+      {"flow": "Budget > Pengaturan redistribute", "issue": "Each category is rounded to the nearest Rp 100.000, so the new target can differ from what was typed (typing 1.234.567 gave a target of ~Rp 1 jt; most categories became 0). Put the rounding remainder into one category (e.g. cadangan) so the sum equals the input.", "affected_selectors": ["[data-testid='settings-total-input']", "[data-testid='settings-total-apply']"]},
+      {"flow": "Home journey next task", "issue": "After stage 1 is done the journey shows 'TAHAP 2 DARI 7' (Konsep), but the next task shown is 'Cicip & bandingkan 3 kandidat katering' (Harga stage), because nextTask = the earliest pending task by due date across all stages. Consider taking the next task from the current stage.", "affected_selectors": ["[data-testid='journey-guide-btn']"]}
+    ],
+    "design_issues": [
+      {"screen": "Dialogs", "issues": ["Radix warning 'Missing Description or aria-describedby' for DialogContent (guide dialog, forms without desc). Add a DialogDescription (can be sr-only) or aria-describedby={undefined}."]},
+      {"screen": "Forms (FormDialog Field)", "issues": ["Field is a <label> that wraps several buttons (icon grid, color swatches, 'Siapa yang setor' A/B). Clicking the label text triggers the first button (e.g. selects the venue icon / person A). Use a div for fields that contain groups."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix 'Atur Ulang Rencana' so it lands on /mulai (the reset/Navigate race in AppShell)",
+    "Make the onboarding months chip match the months shown (6 bln shows 7 bulan)",
+    "Make the redistributed category budgets add up exactly to the entered total",
+    "Optional: take the journey next task from the current stage; add DialogDescription; use a div instead of <label> for Field wrappers that contain button groups"
+  ],
+  "critical_code_review_comments": [
+    "AppShell redirects to '/' whenever state becomes null, so any action that resets and then navigates elsewhere will lose that navigation",
+    "Atur Ulang Rencana and Keluar akun wipe all data without a confirm step (the header reset has an AlertDialog). Consider a confirm for consistency.",
+    "TxDialog allows an empty date (the date input can be cleared). This gives an 'Invalid Date' in the mutasi list and a monthKey of ''. Validate f.date.",
+    "Deleting a category leaves its transactions/installments pointing to a removed id (shown as 'Umum'). That may be acceptable, but filtering mutasi by the deleted category is no longer possible.",
+    "Total tersimpan (savings-total) only counts deposits and does not go down after Membayar. Confirm this is intended versus net balance.",
+    "Countdown shows 364 days for a sample wedding 365 days ahead (floor at the current time). Acceptable."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "96%"},
+  "seed_data_creation": "None. All data is in the browser's localStorage; each test run cleared localStorage itself.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend-only app, localStorage key berdua-demo-v1. Every testid in the request was found and works. The sliders can be moved by focusing [role=slider] and pressing arrow keys. Retest: plan-reset → /mulai, the months rounding for the 6-month chip, and redistribute summing exactly. Sample: 18 tx, savings Rp 44.500.000, target 150jt, checklist 3/16, installments 2, vendors unpaid 4, guests pending 3.",
+  "rca of the issue": "plan-reset: Lainnya onClick runs actions.reset() (setState(null)) and then navigate('/mulai'). The AppShell route is still mounted at the next render and renders <Navigate to='/' replace/> when state is null, so the final URL is '/'. Reproduce: sample → Lainnya → Atur Ulang Rencana → URL is '/'. Mitigation: navigate before clearing the state, or move the reset into the Onboarding route."
+}

@@ -42,7 +42,12 @@ const makeActions = (setState) => {
     redistribute: (total) =>
       patch("categories", (cats) => {
         const cur = cats.reduce((a, c) => a + c.budget, 0) || 1;
-        return cats.map((c) => ({ ...c, budget: Math.round((total * c.budget) / cur / 1e5) * 1e5 }));
+        const next = cats.map((c) => ({ ...c, budget: Math.round((total * c.budget) / cur / 1e5) * 1e5 }));
+        const diff = total - next.reduce((a, c) => a + c.budget, 0);
+        const idx = Math.max(0, next.findIndex((c) => c.id === "cadangan"));
+        const target = idx >= 0 && next[idx].budget + diff >= 0 ? idx : next.reduce((b, c, i) => (c.budget > next[b].budget ? i : b), 0);
+        next[target] = { ...next[target], budget: next[target].budget + diff };
+        return next;
       }),
   };
 };

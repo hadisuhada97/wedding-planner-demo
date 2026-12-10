@@ -58,7 +58,7 @@ export default function Lainnya() {
         </Card>
         <SectionTitle title="Perencanaan acara" />
         <div className="grid grid-cols-3 gap-2.5">
-          <PlanTile testid="plan-reset" icon={RotateCcw} label="Atur Ulang Rencana" bg="#E4ECE2" onClick={() => { actions.reset(); navigate("/mulai"); }} />
+          <PlanTile testid="plan-reset" icon={RotateCcw} label="Atur Ulang Rencana" bg="#E4ECE2" onClick={() => navigate("/mulai", { state: { reset: true } })} />
           <PlanTile testid="plan-undangan" icon={Mail} label="Undangan" bg="#FBF3DC" onClick={go("undangan")} />
           <PlanTile testid="plan-rundown" icon={PlayCircle} label="Rundown Hari-H" bg="#ECE5F1" onClick={go("rundown")} />
           <PlanTile testid="plan-hashtag" icon={Hash} label="Hashtag Pernikahan" bg="#E3EBF3" onClick={() => toast(p.hashtag, { description: "Hashtag kalian. Ubah lewat tombol Edit." })} />

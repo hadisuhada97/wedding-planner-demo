@@ -31,7 +31,7 @@ export const addDays = (d, n) => {
   return x;
 };
 export const daysUntil = (iso) => Math.round((parseISO(iso) - startOfDay(new Date())) / DAY);
-export const monthsUntil = (iso) => Math.max(1, Math.ceil(daysUntil(iso) / 30.44));
+export const monthsUntil = (iso) => Math.max(1, Math.round(daysUntil(iso) / 30.44));
 export const fmtLong = (iso) =>
   parseISO(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 export const fmtShort = (iso) =>

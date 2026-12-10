@@ -93,7 +93,7 @@ export const StepSaving = ({ f, set }) => (
 );
 
 export const StepShare = ({ f, set }) => {
-  const months = Math.max(1, Math.ceil((new Date(f.weddingDate) - new Date()) / (30.44 * 864e5)));
+  const months = Math.max(1, Math.round((new Date(f.weddingDate) - new Date()) / (30.44 * 864e5)));
   const per = Math.ceil(Math.max(0, f.budget - f.initialSaving) / months / 1e5) * 1e5;
   return (
     <div>
