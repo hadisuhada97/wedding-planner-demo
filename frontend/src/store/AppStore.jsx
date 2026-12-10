@@ -29,6 +29,18 @@ const makeActions = (setState) => {
     transactions: list("transactions"),
     tasks: list("tasks"),
     installments: list("installments"),
+    vendors: list("vendors"),
+    guests: list("guests"),
+    chooseVendor: (v) =>
+      patch("vendors", (a) =>
+        a.map((x) => (x.id === v.id ? { ...x, status: "dipilih" } : x.categoryId === v.categoryId && x.status !== "kandidat" ? { ...x, status: "kandidat" } : x)),
+      ),
+    payVendor: (v, { amount, date, by, method, kind }) =>
+      setState((s) => ({
+        ...s,
+        vendors: s.vendors.map((x) => (x.id === v.id ? { ...x, paid: (x.paid || 0) + amount } : x)),
+        transactions: [{ id: uid(), type: "pay", amount, categoryId: v.categoryId, date, by, method, note: `${kind} ${v.name}` }, ...s.transactions],
+      })),
     toggleTask: (id) => patch("tasks", (a) => a.map((t) => (t.id === id ? { ...t, done: !t.done } : t))),
     payInstallment: (inst, month) =>
       setState((s) => ({

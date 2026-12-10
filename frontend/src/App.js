@@ -11,6 +11,8 @@ import Tabungan from "@/pages/Tabungan";
 import Checklist from "@/pages/Checklist";
 import Lainnya from "@/pages/Lainnya";
 import ComingSoon from "@/pages/ComingSoon";
+import Vendor from "@/pages/Vendor";
+import Tamu from "@/pages/Tamu";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
             <Route path="tabungan" element={<Tabungan />} />
             <Route path="checklist" element={<Checklist />} />
             <Route path="lainnya" element={<Lainnya />} />
+            <Route path="fitur/vendor" element={<Vendor />} />
+            <Route path="fitur/tamu" element={<Tamu />} />
             <Route path="fitur/:slug" element={<ComingSoon />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

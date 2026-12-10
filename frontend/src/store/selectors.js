@@ -57,7 +57,7 @@ export function derive(state) {
     sortedTx: [...transactions].sort((a, b) => b.date.localeCompare(a.date)),
     week: weekInfo(saves),
     unpaidInstallments,
-    vendorsUnpaid: vendors.filter((v) => v.price > v.paid).length,
+    vendorsUnpaid: vendors.filter((v) => (v.status || "dipilih") === "dipilih" && v.price > v.paid).length,
     guestsPending: guests.filter((g) => g.rsvp === "pending").length,
     upcoming: events.filter((e) => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)),
     seserahanBought: seserahan.filter((s) => s.bought).length,
