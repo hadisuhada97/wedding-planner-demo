@@ -1,0 +1,37 @@
+{
+  "summary": "Frontend-only Playwright test of Stage 2 (Vendor & Tamu) on mobile 390px and desktop 1440px. localStorage was cleared before each run, then the sample was loaded. Everything in the request works. Vendor: the hero shows 109 jt / 17 jt / 92 jt with 5 terpilih, 0 lunas, 4 sudah DP and 1 belum bayar. Home attention-vendors shows 5 and drops to 4 after a vendor is fully paid. The filter counts and the status badges and sisa on each card are correct. Pay dialog: DP pre-fills 30% (12,3 jt for Dapur), Pelunasan pre-fills the remaining amount, and an amount above the remaining amount is rejected with 'Maksimal Rp 23.000.000'. Cicilan and then Pelunasan turned Graha Lunas: the Pay button is hidden, the hero shows paid 40 jt with 1 lunas, the mutasi list has 'Cicilan/Pelunasan Graha Sakinah', and Tabungan 'Uang ke mana' total became Rp 40 jt. Banding harga: 6 groups sorted by price with a Termurah badge and a budget diff. Choosing a vendor demotes the vendor chosen before it in that category and the hero totals change. Add vendor: name and price are validated, all fields are saved, and choosing 'dipilih' demotes the others. Edit keeps the status. Delete works. Data survives a reload. Tamu: the hero shows 28/17/5/6, the side bar shows Andra 16 · Rina 12, and catering is 22 × Rp 102.500 = Rp 2.255.000. The side tabs (7/7), search, empty state, RSVP chip counts, the RSVP dropdown (which updates the hero and catering), multi-line add (3 guests, blank line skipped, side/group/count/rsvp saved), edit and delete all work. Data survives a reload, and Home attention-guests shows the number of pending invitations. Budget, Tabungan, Checklist and Lainnya still render. Kalender still shows ComingSoon. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CompareView Row diff text", "issue": "When the price equals the category budget, the text says 'Di bawah budget Rp 0' (Graha 32 jt vs 32 jt, Dapur 41 jt vs 41 jt, Bloom 18 jt vs 18 jt) instead of 'Pas budget'. The code has only two branches (diff >= 0 / < 0).", "selector": "[data-testid^='compare-diff-']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Banding harga > Pilih another vendor when the current one has payments", "issue": "Choosing Balai Kartini over Graha Sakinah (Graha already paid DP 9 jt) silently demotes Graha to kandidat. Its 9 jt disappears from the vendor hero (paid 17 jt -> 8 jt), but the DP transaction stays in Tabungan, so vendor-paid and Tabungan spent no longer match. There is no warning or confirm. Suggest a confirm dialog, or block/warn when the vendor being demoted has paid > 0.", "affected_selectors": ["[data-testid^='compare-choose-']", "[data-testid='vendor-paid']"]},
+      {"flow": "PayVendorDialog kind switch", "issue": "If the dialog opens on Pelunasan (vendor already has a DP) and the user switches to DP or Cicilan, the amount stays at the full remaining balance. Saving pays everything but labels the transaction 'DP …'/'Cicilan …'. Minor: reset or suggest an amount when the kind changes away from Pelunasan.", "affected_selectors": ["[data-testid='pay-vendor-kind-DP']", "[data-testid='pay-vendor-amount']"]}
+    ],
+    "design_issues": [
+      {"screen": "Tamu", "issues": ["The hero stats count people (Hadir 17, Belum RSVP 5) while the filter chips count invitations (Hadir 9, Belum RSVP 3). Home 'tamu belum RSVP' shows 3 (invitations) while the hero shows 5. Consider labels like '9 undangan' on the chips, or show both, to avoid confusion."]},
+      {"screen": "Banding harga group header", "issues": ["The header says '3 kandidat', but the count includes the chosen vendor. Consider '3 vendor' or '2 kandidat + 1 dipilih'."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Add a 'Pas budget' branch in CompareView when diff === 0",
+    "Confirm or warn before demoting a chosen vendor that already has payments (otherwise vendor-paid and Tabungan spent no longer match)",
+    "PayVendorDialog: adjust the amount when switching from Pelunasan to DP/Cicilan",
+    "Optional: make it clear whether Tamu chips and Home attention count invitations or people"
+  ],
+  "critical_code_review_comments": [
+    "VendorDialog edit lets you set the price below the amount already paid. vendorStatus then shows Lunas, and the hero uses min(paid, price), so the overpayment is hidden. Validate price >= paid.",
+    "Deleting a vendor that has payments keeps its transactions (toast says so). That is fine, but the vendor hero paid total drops.",
+    "GuestDialog: a count of 0 or a negative count is silently saved as 1 (Math.max). Acceptable, but no feedback is shown.",
+    "PayVendorDialog's useEffect depends on the vendor object; it works because state doesn't change while the dialog is open."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "95%"},
+  "seed_data_creation": "None. Everything is in localStorage, cleared before each run. TEST_ vendors and guests were created and then deleted through the UI.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Vendor and guest ids are random uid(). Read them from localStorage 'berdua-demo-v1' (state.vendors / state.guests by name). The RSVP dropdown is a Radix DropdownMenu; click guest-rsvp-<id>, then guest-rsvp-option-<k> with force=True. The MoneyInput accepts page.fill with digits. Sample: vendors 13 (5 dipilih), guests 14 invitations / 28 people, catering per pax Rp 102.500.",
+  "rca of the issue": "Pas budget: CompareView.jsx line 35 ternary only handles diff>=0 / <0. Demote of a paid vendor: AppStore.chooseVendor flips the status without checking paid, and VendorHero sums only chosen vendors."
+}

@@ -24,8 +24,12 @@ Indonesian engaged couples planning a wedding and saving together.
 - Lainnya: profile edit, hari-H info, menus (locked items toast), Atur Ulang Rencana, Keluar
 - Header reset (reload sample) & reminder bell
 
+## Implemented (2026-12-10) — Stage 2
+- Vendor (/app/fitur/vendor): hero total kontrak/terbayar/sisa, Terpilih tab with status filters (Lunas/Sudah DP/Belum bayar), pay dialog (DP/Cicilan/Pelunasan) creating pay transactions in Budget/Tabungan, Banding harga per category (Termurah, diff vs budget, Pilih), vendor CRUD; swapping a chosen vendor that already has payments is blocked
+- Tamu (/app/fitur/tamu): hero total pax, hadir/belum/tidak, side split, catering estimate (pax × katering budget/planned guests), side tabs, search, RSVP filter chips, RSVP dropdown, multi-name add, edit/delete
+
 ## Backlog
-- P0 (stage 2): Vendor (compare prices, DP/lunas), Tamu (per side, RSVP, search/filter), Kalender, Rundown
+- P0 (stage 3): Kalender, Rundown
 - P1: Seserahan, Konsep (15 kategori), Mood Board, Berkas nikah, Undangan online
 - P2: Deep Talk, Honeymoon, PDF export
 - Known minor: journey next task taken across all stages; dialog aria-description warnings; Field label wrapping button groups

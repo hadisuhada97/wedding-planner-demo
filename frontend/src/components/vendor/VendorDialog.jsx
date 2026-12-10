@@ -4,6 +4,7 @@ import { useStore } from "@/store/AppStore";
 import { FormDialog, Field, MoneyInput, inputCls } from "@/components/shared/FormDialog";
 import { btnGhost, btnPrimary } from "@/components/shared/ui-bits";
 import { uid } from "@/lib/format";
+import { isChosen } from "@/components/vendor/vendorUtils";
 
 const empty = (categoryId) => ({ name: "", categoryId, price: 0, status: "kandidat", contact: "", note: "" });
 
@@ -17,6 +18,8 @@ export const VendorDialog = ({ open, onOpenChange, vendor }) => {
   const save = () => {
     if (!f.name.trim()) return toast.error("Nama vendor wajib diisi");
     if (!f.price) return toast.error("Isi harga hasil survei");
+    const current = f.status === "dipilih" && state.vendors.find((x) => x.id !== vendor?.id && x.categoryId === f.categoryId && isChosen(x));
+    if (current?.paid > 0) return toast.error(`${current.name} sudah dipilih dan dibayar`, { description: "Simpan sebagai kandidat dulu." });
     const data = { name: f.name.trim(), categoryId: f.categoryId, price: f.price, contact: f.contact, note: f.note, status: "kandidat" };
     const id = vendor?.id || uid();
     if (vendor) actions.vendors.update(id, data);

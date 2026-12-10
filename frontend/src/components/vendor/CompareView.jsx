@@ -8,10 +8,12 @@ import { jt } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const Row = ({ v, max, cheapest, budget, onEdit }) => {
-  const { actions } = useStore();
+  const { state, actions } = useStore();
   const chosen = isChosen(v);
   const diff = budget - v.price;
   const choose = () => {
+    const current = state.vendors.find((x) => x.id !== v.id && x.categoryId === v.categoryId && isChosen(x));
+    if (current?.paid > 0) return toast.error(`${current.name} sudah dibayar ${jt(current.paid)}`, { description: "Vendor yang sudah dibayar tidak bisa diganti dari sini." });
     actions.chooseVendor(v);
     toast.success(`${v.name} dipilih`, { description: "Vendor lain di kategori ini jadi kandidat." });
   };
@@ -32,7 +34,7 @@ const Row = ({ v, max, cheapest, budget, onEdit }) => {
       </div>
       <div className="mt-2 flex items-center justify-between text-[11px]">
         <span className={diff >= 0 ? "text-[#2A5B32]" : "text-[#B93838]"} data-testid={`compare-diff-${v.id}`}>
-          {diff >= 0 ? `Di bawah budget ${jt(diff)}` : `Lebih ${jt(-diff)} dari budget`}
+          {diff === 0 ? "Pas dengan budget" : diff > 0 ? `Di bawah budget ${jt(diff)}` : `Lebih ${jt(-diff)} dari budget`}
         </span>
         <span className="flex gap-1.5">
           <button data-testid={`compare-edit-${v.id}`} onClick={() => onEdit(v)} className="grid h-7 w-7 place-items-center rounded-full border border-berdua-line text-berdua-sub hover:bg-white" aria-label="Ubah"><Pencil className="h-3 w-3" /></button>

@@ -24,7 +24,8 @@ export const PayVendorDialog = ({ vendor, onOpenChange }) => {
     }
   }, [vendor, remaining]);
 
-  const setKind = (kind) => setF({ ...f, kind, amount: kind === "Pelunasan" ? remaining : f.amount });
+  const setKind = (kind) =>
+    setF({ ...f, kind, amount: kind === "Pelunasan" ? remaining : Math.min(remaining, Math.round((vendor.price * (kind === "DP" ? 0.3 : 0.2)) / 1e5) * 1e5) });
   const submit = () => {
     if (!f.amount) return toast.error("Isi nominal pembayaran");
     if (f.amount > remaining) return toast.error(`Maksimal ${rp(remaining)} (sisa tagihan)`);
