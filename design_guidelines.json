@@ -1,0 +1,131 @@
+{
+  "name": "Berdua Wedding",
+  "description": "Aplikasi pendamping dan perencana pernikahan untuk calon pengantin Indonesia; mobile-first PWA, desktop centered 430px frame.",
+  "build_now": "Bangun demo app Berdua Wedding lengkap dengan alur onboarding modal (5 langkah), dashboard beranda (countdown couple, 7 tahap persiapan, checklist mingguan), tab Anggaran (target, per-bulan, siapa bayar apa), tab Tabungan (arus kas, cicilan vendor, mutasi), tab Checklist (kategori & filter status), serta tab Lainnya (profil & reset).",
+  "tokens": {
+    "colors": {
+      "primary": "#8C4A4D",
+      "on-primary": "#ffffff",
+      "primary-container": "#F5EBE6",
+      "on-primary-container": "#4A1E22",
+      "background": "#F7EFEA",
+      "surface": "#FFFFFF",
+      "surface-container": "#F1E7E0",
+      "on-surface": "#2B211E",
+      "on-surface-variant": "#7A6D68",
+      "outline": "#C8BCB5",
+      "outline-variant": "#E8DDD5",
+      "error": "#B93838",
+      "on-error": "#ffffff",
+      "error-container": "#FDF0EE",
+      "on-error-container": "#631313",
+      "success-container": "#EBF4EC",
+      "on-success-container": "#2A5B32",
+      "warning-container": "#FBF3DC",
+      "on-warning-container": "#705315",
+      "info-container": "#EBF2FA",
+      "on-info-container": "#1E4C7A",
+      "chart-1": "#8C4A4D",
+      "chart-2": "#8B7A2E",
+      "chart-3": "#4F6B52",
+      "chart-4": "#5B4A78"
+    },
+    "typography": {
+      "headline-lg": {"fontFamily": "Playfair Display", "fontSize": "26px", "fontWeight": 600, "lineHeight": 1.25},
+      "headline-md": {"fontFamily": "Playfair Display", "fontSize": "19px", "fontWeight": 600, "lineHeight": 1.35},
+      "body-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.5},
+      "label-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 500, "lineHeight": 1.4},
+      "label-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "12px", "fontWeight": 500, "lineHeight": 1.4},
+      "number-lg": {"fontFamily": "Playfair Display", "fontSize": "32px", "fontWeight": 600, "lineHeight": 1.15, "fontFeature": "tnum"},
+      "body-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "16px", "fontWeight": 400, "lineHeight": 1.6},
+      "display-lg": {"fontFamily": "Playfair Display", "fontSize": "38px", "fontWeight": 600, "lineHeight": 1.15}
+    },
+    "rounded": {
+      "sm": "6px",
+      "md": "12px",
+      "lg": "20px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "control": "44px",
+      "row": "48px",
+      "content-max": "430px"
+    },
+    "components": {
+      "button-primary": {"backgroundColor": "{colors.primary}", "textColor": "{colors.on-primary}", "rounded": "{rounded.full}", "height": "{spacing.control}"},
+      "button-secondary": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.full}", "height": "{spacing.control}"},
+      "input": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "nav-item-active": {"backgroundColor": "{colors.primary-container}", "textColor": "{colors.primary}", "rounded": "{rounded.full}"},
+      "table-header": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.on-surface-variant}", "height": "40px"},
+      "table-row": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "height": "{spacing.row}"},
+      "badge-status": {"backgroundColor": "{colors.success-container}", "textColor": "{colors.on-success-container}", "rounded": "{rounded.full}"}
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: wedding and event planning; sub-category: calon pengantin Indonesia wedding companion app (Berdua Wedding clone).",
+      "Users and usage: pasangan calon pengantin Indonesia merencanakan hari-H; mobile phone atau desktop browser dengan mobile viewport terpusat (max-w-[430px]) di atas latar cream lembut (#F7EFEA).",
+      "What suits it: mobile-first app shell dengan sticky floating pill navigation bar di bawah, top demo banner bar 'Mode demo | Klaim akses lifetime | Keluar', immersive colored hero header tiap tab, lalu sheet putih melengkung (rounded-t-[28px]) tumpang tindih ke atas hero.",
+      "Concept: 'Buku Rencana Berdua' - nuansa hangat, elegan dan terpercaya, memadukan serif Playfair Display dengan sans modern Plus Jakarta Sans, palet rosewood (#8C4A4D), warm sage (#4F6B52), dan olive gold (#8B7A2E).",
+      "User choices: Clone visual dan interaksi demo https://berduawedding.com/; desktop dipusatkan dalam frame ponsel 430px; localStorage untuk mutasi data; hero foto couple Indonesia; alur onboarding 5 tahap; 5 tab utama (Home, Budget, Tabungan, Checklist, Lainnya).",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Brand primary adalah Rosewood / Maroon lembut (#8C4A4D), dipadukan dengan neutral warm cream (#F7EFEA, #E8DDD5, #2B211E).",
+      "Warna aksen hero per tab: Home hero foto couple dengan dark vignette; Tab Anggaran memakai gold-olive (#8B7A2E); Tab Tabungan memakai sage green (#4F6B52); Tab Checklist memakai deep espresso brown (#3A2E2B); Tab Lainnya memakai rosewood blush (#7A3E42).",
+      "Statuses: Lunas / Selesai (success-container hijau), Jatuh tempo / Perlu perhatian (warning-container kuning emas), Terlambat / Kurang (error-container merah pastel), Belum mulai / Draft (surface-container netral)."
+    ],
+    "typography": [
+      "Plus Jakarta Sans dari Google Fonts untuk seluruh antarmuka kerja, form, dan label tabel karena sangat jelas dan modern untuk pembaca Indonesia.",
+      "Playfair Display untuk judul halaman, angka hero (countdown, total budget, saldo tabungan) dan brand mark Berdua.",
+      "Mata uang selalu dalam format Rupiah: 'Rp 150.000.000' atau disingkat 'Rp 150 jt' pada ringkasan hero, dengan angka tabular."
+    ],
+    "layout": [
+      "Navigation: Bottom floating dock pill bar warna putih berbayang halus dengan 5 tab: Beranda (Home), Anggaran (Pie/Wallet), Tabungan (Piggy/Coins), Checklist (Check-square), Lainnya (Grid/User).",
+      "Top bar hitam/gelap ramping 'Mode demo' dengan chip 'Klaim akses lifetime' warna rosewood dan tombol 'Keluar/Reset'.",
+      "Layout terpusat di desktop: container `max-w-[430px] mx-auto min-h-screen shadow-2xl relative bg-[#F7EFEA]` sehingga terasa persis seperti aplikasi mobile asli.",
+      "Content sheet: rounded-t-[28px] warna #F7EFEA atau putih yang naik ke atas hero dengan margin-top minus (-mt-6) memberikan kedalaman visual khas Berdua Wedding."
+    ],
+    "elevation_and_depth": [
+      "Cards putih #FFFFFF dengan radius 16-20px, border 1px #E8DDD5 tipis, dan bayangan sangat lembut (shadow-sm hingga shadow-md).",
+      "Floating dock navigasi bawah menggunakan shadow-[0_8px_30px_rgb(0,0,0,0.12)] dengan rounded-full."
+    ],
+    "shapes": [
+      "20px untuk kartu konten utama; 12px untuk input form dan dialog; rounded-full untuk tombol CTA utama, pill navigasi, dan badge status."
+    ],
+    "components": [
+      "Countdown Hero: background foto couple berdua dengan overlay gradien, judul tanggal pernikahan, hitungan '364 hari lagi' dalam Playfair Display besar, sub-chips [JAM] [MENIT] [DETIK], serta hashtag pasangan misal #AditRarasMenikah.",
+      "Journey 7 Tahap Pernikahan: kartu gelap berkontur dengan garis titik-titik horizontal menghubungkan 7 tahap (1. Penetapan Tanggal, 2. Venue & Katering, 3. Dekor & Busana, 4. Fotografi, 5. Undangan & Souvenir, 6. WO & Rundown, 7. Hari-H).",
+      "Streak 'Minggu Ini Berdua': progress bar dan 3 to-do prioritas minggu ini dengan tombol ceklis instan.",
+      "Kalkulator Anggaran & Siapa Tanggung Apa: visualisasi split biaya (Pria / Wanita / Keluarga), kategori accordion (Venue, Catering, MUA, Dll), input real-time tersimpan di localStorage.",
+      "Tabungan & Cicilan Vendor: kartu target vs terkumpul dengan bar milestone 25%, 50%, 75%, 100%, tombol aksi cepat '+ Catat Menabung' dan '- Bayar Vendor', serta daftar cicilan jatuh tempo.",
+      "Checklist Interaktif: tab filter (Semua, Menunggu, Selesai) dikelompokkan berdasarkan batas waktu (H-12 Bulan, H-6 Bulan, H-1 Bulan, Hari-H) dengan drawer tambah tugas baru.",
+      "Modal Onboarding 5 Langkah: menyambut pasangan baru untuk mengisi nama panggilan berdua, tanggal rencana pernikahan, target anggaran, dan pilihan pembagian biaya."
+    ],
+    "dos_and_donts": [
+      "Do: pertahankan nuansa romantis-profesional yang hangat; gunakan Bahasa Indonesia yang akrab ('Kamu dan Pasangan', 'Yuk selesaikan 2 tugas ini'); selalu simpan perubahan ke localStorage.",
+      "Don't: jangan gunakan font default tanpa serif untuk angka hero; jangan buat layout desktop melebar 100% tanpa frame 430px karena akan merusak pengalaman demo Berdua Wedding; jangan lupa format Rupiah Indonesia."
+    ]
+  },
+  "screens": [
+    "1. `/` Beranda (Home): Calon pengantin; menjawab 'Berapa hari lagi dan apa prioritas pernikahan minggu ini?'; Hero countdown foto couple, 7 Tahap Journey card, streak Minggu Ini Berdua, daftar Perlu Perhatian, ringkasan saldo cepat; main action 'Lihat Checklist Lengkap'.",
+    "2. `/budget` Anggaran: Calon pengantin; menjawab 'Berapa total anggaran yang direncanakan dan siapa menanggung apa?'; Hero olive-gold total estimasi, kartu Siapa Tanggung Apa (split Pria/Wanita), daftar kategori pengeluaran (Venue, Catering, MUA) dengan persentase; main action '+ Tambah Pos Anggaran'.",
+    "3. `/tabungan` Tabungan & Arus Kas: Calon pengantin; menjawab 'Sudah terkumpul berapa dan cicilan apa yang segera jatuh tempo?'; Hero sage green saldo terkumpul, milestone bar, tombol cepat Catat Menabung & Bayar Cicilan, list cicilan vendor aktif, riwayat mutasi kas; main action '+ Catat Menabung'.",
+    "4. `/checklist` Checklist Persiapan: Pasangan calon pengantin; menjawab 'Apa saja tugas yang belum selesai menjelang hari-H?'; Ring progress tugas (misal 14/48 tugas selesai), filter status dan tahap (H-12 bln s/d Hari-H), list to-do checklist dengan checkbox interaktif; main action '+ Tugas Baru'.",
+    "5. `/lainnya` Menu & Profil: Calon pengantin; menjawab 'Bagaimana cara mengubah profil pernikahan atau mereset data demo?'; Kartu profil pasangan dengan avatar berdua, ganti tanggal hari-H, export ringkasan PDF/teks, panduan vendor, dan tombol 'Reset Data Demo'; main action 'Simpan Pengaturan'."
+  ],
+  "first_run": [
+    "Demo data default realistis pernikahan Indonesia: Pasangan 'Aditya Pratama & Raras Sekar', Hari-H '24 Oktober 2026' (sekitar 364 hari lagi), hashtag '#AditRarasMenikah', target anggaran Rp 150.000.000 (Terkumpul Rp 65.000.000, Siapa Tanggung: Adit 55%, Raras 45%).",
+    "Daftar pos anggaran realistis: Venue & Catering (Rp 75.000.000), Busana & MUA (Rp 22.000.000), Dokumentasi Foto & Video (Rp 18.000.000), Dekorasi Pelaminan (Rp 20.000.000), Undangan & Souvenir (Rp 8.000.000), Entertainment & MC (Rp 7.000.000).",
+    "Hero couple image Unsplash: 'https://images.unsplash.com/photo-1650377509454-1bbd8392e122?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBpbmRvbmVzaWFuJTIwd2VkZGluZyUyMGNvdXBsZSUyMGVuZ2FnZW1lbnQlMjBwaG90b3Nob290fGVufDB8fHx8MTc5Njg4NDYyNHww&ixlib=rb-4.1.0&q=85'.",
+    "Onboarding modal interaktif yang muncul jika user memilih 'Mulai dari Awal' atau tombol demo switcher."
+  ],
+  "customer_pages": [
+    "Mode Demo terpusat dengan floating bar dan switcher status demo yang responsif."
+  ]
+}

@@ -9,12 +9,28 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
+        berdua: {
+          rose: '#8C4A4D',
+          cream: '#F7EFEA',
+          ink: '#2B211E',
+          sub: '#7A6D68',
+          line: '#E8DDD5',
+          soft: '#F1E7E0',
+          sage: '#4F6B52',
+          gold: '#8B7A2E',
+          espresso: '#3A2E2B',
+          'primary-soft': '#F5EBE6'
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

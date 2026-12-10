@@ -1,56 +1,37 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
+import { AppStoreProvider } from "@/store/AppStore";
+import AppShell from "@/components/layout/AppShell";
+import Start from "@/pages/Start";
+import Onboarding from "@/pages/Onboarding";
+import Home from "@/pages/Home";
+import Budget from "@/pages/Budget";
+import Tabungan from "@/pages/Tabungan";
+import Checklist from "@/pages/Checklist";
+import Lainnya from "@/pages/Lainnya";
+import ComingSoon from "@/pages/ComingSoon";
 
 function App() {
   return (
-    <div className="App">
+    <AppStoreProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
+          <Route path="/" element={<Start />} />
+          <Route path="/mulai" element={<Onboarding />} />
+          <Route path="/app" element={<AppShell />}>
             <Route index element={<Home />} />
+            <Route path="budget" element={<Budget />} />
+            <Route path="tabungan" element={<Tabungan />} />
+            <Route path="checklist" element={<Checklist />} />
+            <Route path="lainnya" element={<Lainnya />} />
+            <Route path="fitur/:slug" element={<ComingSoon />} />
           </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </div>
+      <Toaster position="top-center" richColors={false} toastOptions={{ className: "rounded-2xl font-sans" }} />
+    </AppStoreProvider>
   );
 }
 
