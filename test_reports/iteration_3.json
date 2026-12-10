@@ -1,0 +1,27 @@
+{
+  "summary": "Stage 3 (Kalender & Rundown) frontend-only E2E via Playwright at 390px mobile + 1440px desktop, fresh localStorage. Everything in the review request passed (~60 checks, no page errors): navigation (feature-kalender, plan-rundown, back-btn), Kalender hero (soon count 4, next agenda card), MonthGrid prev/next/today, day selection with dots and selected-day-title, month-agenda that combines user events + task deadlines + installments (Lunas shown after paying in Tabungan) + Hari-H in Dec 2027, event CRUD (date pre-filled from selected day, title validation toast, edit, delete, persists after reload, shows in Home 'Agenda terdekat'), task click goes to /app/checklist and installment click to /app/tabungan. Rundown: 15 acara, span '05.00 – 14.45 · total 9 jam 45 menit', chips 15/3/5/7 filter the list, add with validation, sorting, end time = start + duration, overlap shows 'Bentrok 25 menit', 'Jeda 1 jam' gap, edit re-sorts, shift +15/-15 moves only that item and later ones, delete, persists after reload. Share: preview has the title with names, long date, hashtag, a section per session, HH.MM–HH.MM times and PIC/lokasi lines; session filter and detail toggle work; copy shows the 'Rundown disalin' toast and the clipboard matches the preview; wa.me href decodes to the exact preview text. Old saved data without a rundown gets the template, and an empty rundown shows the template button. Home, Vendor and Tamu still render.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "EventDialog / RundownDialog", "issues": ["Date and time fields use the browser's own pickers (input type=date/time), not a shadcn Calendar/Popover. Works, but looks different from the rest of the UI."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Low) selectors.js upcoming: sorts by date only, so same-day events ignore time. The Kalender 'next' card can show a later event first. Add the time as a second sort key.",
+    "(Low) RundownDialog shiftFromHere / time.fromMin: times wrap past midnight (e.g. 23:50 +15 becomes 00:05). That item then sorts to the top and the hero span is wrong. Clamp the time or warn the user.",
+    "(Optional) Replace the native date input with the shadcn Calendar to match the design."
+  ],
+  "critical_code_review_comments": [
+    "useMonthItems shows installments every month, including months after the wedding and before the profile start date. Consider limiting them to startDate..weddingDate.",
+    "shiftFromHere calls actions.rundown.update once per item. This works because patch is functional, but a single batch update would be cleaner."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100%"},
+  "seed_data_creation": "None kept. TEST_ events and rundown items were created and deleted inside isolated browser localStorage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Each browser_automation call starts with fresh localStorage, so click start-sample-btn first. The sample starts on today (Dec 10 2026) and the wedding is +365 days (Dec 10 2027). User event ids look like agenda-<id>; derived items are agenda-t-<taskId>, agenda-i-<instId> and agenda-harih. Rundown item testids: rundown-item-<id>, rundown-conflict-<id>, rundown-gap-<id>."
+}

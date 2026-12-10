@@ -28,8 +28,12 @@ Indonesian engaged couples planning a wedding and saving together.
 - Vendor (/app/fitur/vendor): hero total kontrak/terbayar/sisa, Terpilih tab with status filters (Lunas/Sudah DP/Belum bayar), pay dialog (DP/Cicilan/Pelunasan) creating pay transactions in Budget/Tabungan, Banding harga per category (Termurah, diff vs budget, Pilih), vendor CRUD; swapping a chosen vendor that already has payments is blocked
 - Tamu (/app/fitur/tamu): hero total pax, hadir/belum/tidak, side split, catering estimate (pax × katering budget/planned guests), side tabs, search, RSVP filter chips, RSVP dropdown, multi-name add, edit/delete
 
+## Implemented (2026-12-10) — Stage 3
+- Kalender (/app/fitur/kalender): month grid with prev/next/today, colored dots, day agenda + month agenda combining user events, task deadlines, installment due days and Hari-H; agenda CRUD (date, time, type, location, note)
+- Rundown (/app/fitur/rundown): 15-item template per session (Persiapan/Akad/Resepsi), timeline with end times, conflict & gap warnings, CRUD, shift this & later items ±15 min, share dialog (session filter, PIC toggle, copy, WhatsApp, native share)
+
 ## Backlog
-- P0 (stage 3): Kalender, Rundown
+- P0 (stage 4): Seserahan, Konsep
 - P1: Seserahan, Konsep (15 kategori), Mood Board, Berkas nikah, Undangan online
 - P2: Deep Talk, Honeymoon, PDF export
 - Known minor: journey next task taken across all stages; dialog aria-description warnings; Field label wrapping button groups
