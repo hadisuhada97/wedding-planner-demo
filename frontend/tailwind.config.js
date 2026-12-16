@@ -11,7 +11,9 @@ module.exports = {
     extend: {
       fontFamily: {
         display: ['"Playfair Display"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        script: ['"Great Vibes"', 'cursive'],
+        serifc: ['"Cormorant Garamond"', 'serif']
       },
       borderRadius: {
         lg: 'var(--radius)',

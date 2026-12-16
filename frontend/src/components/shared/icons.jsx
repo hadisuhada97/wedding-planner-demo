@@ -1,6 +1,7 @@
 import {
   Building2, UtensilsCrossed, Flower2, Camera, Shirt, ClipboardList, Receipt, Mic, Tent, Gift, Gem, Car,
   FileText, Plane, ShieldCheck, Users, Sparkles, Mail, Image, ListChecks, Wallet, Handshake, Tag,
+  Landmark, Palette, Sun, Music,
 } from "lucide-react";
 import { COLORS } from "@/data/constants";
 
@@ -9,6 +10,7 @@ export const ICONS = {
   clipboard: ClipboardList, receipt: Receipt, mic: Mic, tent: Tent, gift: Gift, gem: Gem, car: Car,
   file: FileText, plane: Plane, shield: ShieldCheck, users: Users, sparkles: Sparkles, mail: Mail,
   image: Image, list: ListChecks, wallet: Wallet, handshake: Handshake, tag: Tag,
+  landmark: Landmark, palette: Palette, sun: Sun, music: Music,
 };
 
 export const IconTile = ({ icon, color = "rose", size = "md" }) => {

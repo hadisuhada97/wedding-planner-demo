@@ -15,6 +15,13 @@ import Vendor from "@/pages/Vendor";
 import Tamu from "@/pages/Tamu";
 import Kalender from "@/pages/Kalender";
 import Rundown from "@/pages/Rundown";
+import Seserahan from "@/pages/Seserahan";
+import Konsep from "@/pages/Konsep";
+import MoodBoard from "@/pages/MoodBoard";
+import Berkas from "@/pages/Berkas";
+import Undangan from "@/pages/Undangan";
+import Invitation from "@/pages/Invitation";
+import DeepTalk from "@/pages/DeepTalk";
 
 function App() {
   return (
@@ -23,6 +30,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Start />} />
           <Route path="/mulai" element={<Onboarding />} />
+          <Route path="/u/:slug" element={<Invitation />} />
           <Route path="/app" element={<AppShell />}>
             <Route index element={<Home />} />
             <Route path="budget" element={<Budget />} />
@@ -33,6 +41,12 @@ function App() {
             <Route path="fitur/tamu" element={<Tamu />} />
             <Route path="fitur/kalender" element={<Kalender />} />
             <Route path="fitur/rundown" element={<Rundown />} />
+            <Route path="fitur/seserahan" element={<Seserahan />} />
+            <Route path="fitur/konsep" element={<Konsep />} />
+            <Route path="fitur/moodboard" element={<MoodBoard />} />
+            <Route path="fitur/berkas" element={<Berkas />} />
+            <Route path="fitur/undangan" element={<Undangan />} />
+            <Route path="fitur/deeptalk" element={<DeepTalk />} />
             <Route path="fitur/:slug" element={<ComingSoon />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

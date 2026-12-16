@@ -101,3 +101,74 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+user_problem_statement: "Berdua Wedding Planner demo clone (React + localStorage). Stage 4: Seserahan module, tracked separately from Budget."
+frontend:
+  - task: "Seserahan page /app/fitur/seserahan"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/Seserahan.jsx, frontend/src/components/seserahan/*"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "New module; must NOT create transactions in Budget/Tabungan"
+agent_communication:
+  - agent: "main"
+    message: "Test Seserahan module end to end"
+  - task: "Konsep page /app/fitur/konsep"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/Konsep.jsx, frontend/src/components/konsep/*"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "New module with 15 categories"
+  - task: "Mood Board page /app/fitur/moodboard"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/MoodBoard.jsx, frontend/src/components/moodboard/*, frontend/src/lib/imageStore.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Upload from device, IndexedDB storage, grouped per konsep category"
+  - task: "Berkas Nikah page /app/fitur/berkas"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/Berkas.jsx, frontend/src/components/berkas/*, frontend/src/data/berkas.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Per-religion document checklist, checked by both partners"
+  - task: "Undangan Online editor + public invitation /u/:slug"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/Undangan.jsx, frontend/src/pages/Invitation.jsx, frontend/src/components/undangan/*, frontend/src/components/invite/*, frontend/src/data/invitation.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "5 themes, personal links per guest, simulated RSVP in same browser"
+  - task: "Deep Talk /app/fitur/deeptalk"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/DeepTalk.jsx, frontend/src/components/deeptalk/*, frontend/src/data/deeptalk.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Daily question, answers revealed after both answer"

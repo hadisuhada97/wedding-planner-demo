@@ -1,4 +1,4 @@
-import { STAGES, WEEK_LABELS } from "@/data/constants";
+import { KONSEP_DEFS, STAGES, WEEK_LABELS } from "@/data/constants";
 import { DAY, addDays, daysUntil, monthKey, monthsUntil, parseISO, startOfDay, sum, toISO } from "@/lib/format";
 
 const weekInfo = (saves) => {
@@ -61,7 +61,7 @@ export function derive(state) {
     guestsPending: guests.filter((g) => g.rsvp === "pending").length,
     upcoming: events.filter((e) => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)),
     seserahanBought: seserahan.filter((s) => s.bought).length,
-    konsepDone: Object.values(state.konsep || {}).filter((k) => k?.choice).length,
+    konsepDone: KONSEP_DEFS.filter((k) => state.konsep?.[k.key]?.choice).length,
     catName: (id) => categories.find((c) => c.id === id)?.name || "Umum",
   };
 }

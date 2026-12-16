@@ -3,16 +3,18 @@ import { CalendarDays, Store, Sparkles, Users, Gift, Image, MessageCircleHeart, 
 import { useStore } from "@/store/AppStore";
 import { SectionTitle } from "@/components/shared/ui-bits";
 import { COLORS } from "@/data/constants";
+import { berkasStats } from "@/components/berkas/berkasUtils";
+import { entryStatus, todayKey } from "@/components/deeptalk/dtUtils";
 
 export const FEATURES = [
   { slug: "kalender", label: "Kalender", icon: CalendarDays, color: "rose", sub: (s, d) => `${d.upcoming.length} agenda` },
   { slug: "vendor", label: "Vendor", icon: Store, color: "gold", sub: (s, d) => `${d.vendorsUnpaid} belum lunas` },
-  { slug: "konsep", label: "Konsep", icon: Sparkles, color: "lavender", sub: (s) => `${s.konsepDone}/15` },
+  { slug: "konsep", label: "Konsep", icon: Sparkles, color: "lavender", sub: (s, d) => `${d.konsepDone}/15` },
   { slug: "tamu", label: "Tamu", icon: Users, color: "sage", sub: (s, d) => `${d.guestsPending} belum RSVP` },
   { slug: "seserahan", label: "Seserahan", icon: Gift, color: "rose", sub: (s, d) => `${d.seserahanBought}/${s.seserahan.length} dibeli` },
-  { slug: "moodboard", label: "Mood Board", icon: Image, color: "blue", sub: () => "Kosong" },
-  { slug: "deeptalk", label: "Deep Talk", icon: MessageCircleHeart, color: "lavender", sub: () => "Mulai" },
-  { slug: "berkas", label: "Berkas", icon: FolderOpen, color: "sage", sub: () => "Dokumen" },
+  { slug: "moodboard", label: "Mood Board", icon: Image, color: "blue", sub: (s) => (s.moodboard?.length ? `${s.moodboard.length} foto` : "Kosong") },
+  { slug: "deeptalk", label: "Deep Talk", icon: MessageCircleHeart, color: "lavender", sub: (s) => { const st = s.deeptalk && entryStatus(s.deeptalk.answers?.[todayKey()]); return !st || st === "none" ? "Mulai" : st === "both" ? "Terbuka" : "1/2 menjawab"; } },
+  { slug: "berkas", label: "Berkas", icon: FolderOpen, color: "sage", sub: (s) => { const b = s.berkas && berkasStats(s.berkas); return b ? `${b.complete}/${b.docs} lengkap` : "Dokumen"; } },
 ];
 
 export const FeatureGrid = () => {

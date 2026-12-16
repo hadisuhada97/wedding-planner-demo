@@ -59,15 +59,15 @@ export const QuickTiles = () => {
     <div className="grid grid-cols-3 gap-2.5" data-testid="quick-tiles">
       <button data-testid="tile-undangan" onClick={() => navigate("/app/fitur/undangan")} className="rounded-2xl bg-[#FBF3DC] p-3 text-left">
         <Mail className="h-4 w-4 text-[#8B7A2E]" />
-        <p className="mt-2 font-display text-lg font-semibold text-berdua-ink">{state.invitationStatus}</p>
-        <p className="text-[11px] text-berdua-sub">undangan siap terbit</p>
+        <p className="mt-2 font-display text-lg font-semibold text-berdua-ink">{state.invitation?.status === "terbit" ? "Terbit" : "Draf"}</p>
+        <p className="text-[11px] text-berdua-sub">{state.invitation?.status === "terbit" ? `${state.guests.filter((g) => g.invite?.respondedAt).length} tamu menjawab` : "undangan siap terbit"}</p>
       </button>
       <button data-testid="tile-seserahan" onClick={() => navigate("/app/fitur/seserahan")} className="rounded-2xl bg-[#F3E3E1] p-3 text-left">
         <p className="font-display text-2xl font-semibold text-berdua-rose">{d.seserahanBought}/{state.seserahan.length}</p>
         <p className="text-[11px] text-berdua-sub">seserahan dibeli</p>
       </button>
       <button data-testid="tile-konsep" onClick={() => navigate("/app/fitur/konsep")} className="rounded-2xl bg-[#E4ECE2] p-3 text-left">
-        <p className="font-display text-2xl font-semibold text-[#4F6B52]">{state.konsepDone}/15</p>
+        <p className="font-display text-2xl font-semibold text-[#4F6B52]">{d.konsepDone}/15</p>
         <p className="text-[11px] text-berdua-sub">konsep ditentukan</p>
       </button>
     </div>

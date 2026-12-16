@@ -1,5 +1,8 @@
 import { CATEGORY_DEFS, TASK_TEMPLATES } from "@/data/constants";
 import { addDays, parseISO, toISO, uid } from "@/lib/format";
+import { defaultBerkas } from "@/data/berkas";
+import { defaultInvitation, withInviteData } from "@/data/invitation";
+import { defaultDeepTalk } from "@/data/deeptalk";
 
 const monthsAgo = (k, day) => {
   const t = new Date();
@@ -61,8 +64,8 @@ const sampleExtras = () => ({
     ["Rizky Firmansyah", "A", "Kantor", 2, "hadir"], ["Tante Yuyun", "B", "Keluarga", 3, "pending"],
     ["Om Bambang Santoso", "A", "Keluarga", 3, "hadir"], ["Putri Ayu Lestari", "B", "Teman", 1, "hadir"],
     ["Fajar Nugroho", "A", "Teman", 2, "hadir"], ["Bu Endang (Tetangga)", "B", "Tetangga", 2, "hadir"],
-    ["Pak Hendra Wijaya", "A", "Kantor", 2, "tidak"], ["Dewi Kartika", "B", "Kantor", 1, "hadir"],
-  ].map(([name, side, group, count, rsvp]) => ({ id: uid(), name, side, group, count, rsvp, phone: "" })),
+    ["Pak Hendra Wijaya", "A", "Kantor", 2, "pending"], ["Dewi Kartika", "B", "Kantor", 1, "pending"],
+  ].map(([name, side, group, count, rsvp], i) => ({ id: uid(), name, side, group, count, rsvp, phone: i % 4 === 3 ? "" : `08${12 + (i % 3) * 10}${String(31415926 + i * 7919).slice(0, 8)}` })),
 });
 
 const RUNDOWN = [
@@ -93,11 +96,58 @@ const SESERAHAN = [
   ["Jam tangan", "Aksesori", 900e3], ["Perhiasan", "Aksesori", 1.5e6],
   ["Kue tradisional", "Makanan", 400e3], ["Buah-buahan", "Makanan", 300e3],
 ];
+const HANTARAN = [
+  ["Kemeja batik", "Busana", 450e3], ["Sarung & peci", "Ibadah", 300e3], ["Parfum pria", "Kecantikan", 500e3],
+  ["Kue lapis legit", "Makanan", 350e3], ["Jajanan pasar", "Makanan", 250e3],
+];
+// sample: [kind, index, price, by, store]
+const SAMPLE_BOUGHT = [
+  ["seserahan", 0, 425e3, "A", "Toko Al-Hikmah"], ["seserahan", 1, 260e3, "A", "Gramedia"],
+  ["seserahan", 4, 720e3, "B", "Shopee"], ["seserahan", 7, 580e3, "B", "Sociolla"], ["hantaran", 0, 400e3, "B", "Batik Keris"],
+];
 
-export const defaultSeserahan = () =>
-  SESERAHAN.map(([name, category, estimate]) => ({ id: uid(), name, category, estimate, price: 0, bought: false, note: "", txId: null }));
+export const defaultSeserahan = (sample = false) => {
+  const mk = (kind) => ([name, category, estimate], i) => {
+    const b = sample && SAMPLE_BOUGHT.find((x) => x[0] === kind && x[1] === i);
+    return {
+      id: uid(), kind, name, category, estimate, note: "", qty: 1,
+      bought: !!b, price: b ? b[2] : 0, by: b ? b[3] : "A", store: b ? b[4] : "",
+      boughtDate: b ? toISO(addDays(new Date(), -10 - i * 6)) : null, packed: !!b && i === 0,
+    };
+  };
+  return [...SESERAHAN.map(mk("seserahan")), ...(sample ? HANTARAN.map(mk("hantaran")) : [])];
+};
 
-export const defaultKonsep = (sample) => (sample ? { warna: { choice: "Sage & krem", note: "Aksen emas di pelaminan" } } : {});
+export const defaultSeserahanBudget = (items, sample) =>
+  sample ? 12e6 : Math.ceil(items.reduce((a, x) => a + (x.estimate || 0), 0) / 5e5) * 5e5;
+
+export const defaultKonsep = (sample) =>
+  sample
+    ? {
+        adat: { choice: "Sunda", note: "Akad pakai adat Sunda, resepsi nasional", status: "fix" },
+        tema: { choice: "Garden party", note: "", status: "fix" },
+        warna: { choice: "Sage & krem", note: "Aksen emas di pelaminan", status: "fix" },
+        waktu: { choice: "Pagi (akad + resepsi siang)", note: "", status: "diskusi" },
+        lokasi: { choice: "Outdoor taman", note: "Siapkan tenda cadangan kalau hujan", status: "diskusi" },
+        katering: { choice: "Prasmanan + gubukan", note: "Gubukan sate & bakso", status: "fix" },
+      }
+    : {};
+
+const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=75`;
+const MOOD_SAMPLE = [
+  ["dekor", "1738669469820-259d9c7189bb", "Meja tamu dengan lilin & bunga campur", true, "2 / 3"],
+  ["dekor", "1750071021956-aab36f67f651", "Bunga gantung di langit-langit, cantik untuk foto", false, "2 / 3"],
+  ["warna", "1774975433902-a79ace1d6fa5", "Nuansa krem & dusty pink untuk buket", true, "4 / 5"],
+  ["lokasi", "1769812344081-92b3e2ac39c0", "Lorong bunga putih di taman terbuka", true, "3 / 4"],
+  ["lokasi", "1696271026740-4c0c1a367f03", "Jalan masuk taman dengan hydrangea", false, "4 / 5"],
+  ["busanaAkad", "1779619023694-be6bfdd18290", "Kebaya putih + siger Sunda untuk akad", true, "2 / 3"],
+  ["katering", "1625224702752-60f72390a588", "Meja dessert & kue 3 tingkat", false, "3 / 4"],
+  ["undangan", "1758825178518-ca48833a6c57", "Undangan cetak warna netral + pita", false, "4 / 3"],
+];
+export const defaultMoodboard = (sample) =>
+  sample
+    ? MOOD_SAMPLE.map(([konsepKey, id, caption, fav, ratio], i) => ({ id: uid(), konsepKey, src: U(id), caption, fav, ratio, createdAt: toISO(addDays(new Date(), -i * 4)) }))
+    : [];
 
 const buildTasks = (wedding, monthsLeft, sample) => {
   const factor = Math.min(1, monthsLeft / 12);
@@ -126,15 +176,20 @@ export function buildState({ mode, profile: input }) {
   const initial = !sample && input.initialSaving > 0
     ? [{ id: uid(), type: "save", categoryId: "venue", amount: input.initialSaving, by: "A", date: toISO(today), method: "Transfer", note: "Tabungan awal" }]
     : [];
+  const seserahan = defaultSeserahan(sample);
   return {
     mode, profile, categories,
     transactions: sample ? sampleTransactions() : initial,
     tasks: buildTasks(wedding, monthsLeft, sample),
-    seserahan: defaultSeserahan(),
-    seserahanCategoryId: "mahar",
+    seserahan,
+    seserahanBudget: defaultSeserahanBudget(seserahan, sample),
     konsep: defaultKonsep(sample),
+    moodboard: defaultMoodboard(sample),
+    berkas: defaultBerkas(sample),
+    deeptalk: defaultDeepTalk(sample),
     rundown: defaultRundown(),
-    invitationStatus: "Draf",
     ...extras,
+    ...withInviteData(extras.guests, sample),
+    invitation: defaultInvitation(profile, sample),
   };
 }

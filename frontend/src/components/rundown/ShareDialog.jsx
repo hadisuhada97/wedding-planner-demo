@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Copy, Share2, MessageCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useStore } from "@/store/AppStore";
 import { RUNDOWN_SESSIONS } from "@/data/constants";
 import { FormDialog, Field, inputCls } from "@/components/shared/FormDialog";
@@ -41,7 +42,7 @@ export const ShareDialog = ({ open, onOpenChange }) => {
       footer={
         <div className="grid grid-cols-2 gap-2">
           <button data-testid="share-copy-btn" onClick={copy} className={btnGhost}><Copy className="h-4 w-4" /> Salin</button>
-          <a data-testid="share-wa-btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className={`${btnPrimary} bg-[#25A35A] hover:bg-[#1e8a4c]`}>
+          <a data-testid="share-wa-btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className={cn(btnPrimary, "bg-[#25A35A] hover:bg-[#1e8a4c]")}>
             <MessageCircle className="h-4 w-4" /> WhatsApp
           </a>
           {typeof navigator !== "undefined" && navigator.share && (
