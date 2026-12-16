@@ -1,0 +1,35 @@
+{
+  "summary": "Undangan Online feature (frontend-only, localStorage) tested end-to-end with Playwright on mobile 390px and desktop 1920px via http://localhost:3000. Everything requested works: entry points, hero stats, publish toggle, preview, 5 themes, the Isi editor, Kirim list, the public invitation page, RSVP, wishes, preview mode, draft/not-found notices, section switches, wish delete with undo, cross-tab sync, own-data mode, and the Tamu/Home checks. No console or page errors. Found 3 minor issues and 1 design note.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "data/invitation.js slugify", "issue": "When a name has a space, the space is dropped instead of turned into '-'. Onboarding with 'Budi Santoso' & 'Sari' gives the slug 'budisantoso-sari'. cleanSlug (used when the slug field loses focus) turns spaces into '-', so the two functions disagree. Fix: in slugify, replace whitespace with '-' before the regex strip, or build it with cleanSlug(`${a}-${b}`).", "selector": "[data-testid='undangan-slug']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Kirim > WhatsApp", "issue": "None of the 14 sample guests has a phone number, so every send-wa href is 'https://wa.me/?text=...' with no 62 number (it opens WhatsApp's contact picker). The message text and personal link inside it are correct. If the demo should show the wa.me/62... behaviour, add sample phone numbers in seed.js.", "affected_selectors": ["[data-testid^='send-wa-']"]},
+      {"flow": "Sample data consistency", "issue": "4 sample guests marked 'Belum dikirim' already have an RSVP answer (Fajar Nugroho hadir, Bu Endang hadir, Pak Hendra tidak, Dewi Kartika hadir), so they answered without ever getting the invitation. In Kirim they show 'Belum dikirim · Hadir'. Consider making sample guests i>=10 rsvp 'pending', or giving guests who answered an invite timestamp.", "affected_selectors": ["[data-testid^='send-status-']"]}
+    ],
+    "design_issues": [
+      {"screen": "Isi > event dialog", "issues": ["inv-events-date and the start/end fields use the browser's own date/time pickers (input type=date/time) instead of the shadcn calendar. This matches other screens in the app (onboarding-date), so it is a low priority."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Low) slugify: turn spaces in names into '-' to match cleanSlug",
+    "(Low) Optional: add sample guest phone numbers so the WA link includes wa.me/62...",
+    "(Low) Optional: make the sample RSVP data match the invite status of the 4 guests not yet sent the invitation"
+  ],
+  "critical_code_review_comments": [
+    "RsvpBlock: the starting attendee count is guest.attendCount, with no upper limit. If the planner later lowers guest.count below the saved attendCount, the counter starts above the max (the + button stops at max, but the starting number is not clamped). Use Math.min(max, ...).",
+    "RsvpBlock: the 'done' state is local only. After a reload, a guest who already answered sees the form again (pre-filled) instead of a 'you already answered' card. That is fine, but could show the done card when guest.invite.respondedAt is set.",
+    "submitRsvp with a message brings back a wish the couple deleted in the Ucapan tab (it is added as a new wish). Acceptable, but worth knowing.",
+    "copy() in InviteBlocks.jsx repeats copyText in undanganUtils.js. Merge them into one shared helper.",
+    "The storage-event sync uses setState(load()), which then writes back to localStorage. This works because the JSON is identical, so no further events fire. Any future change to load() that makes the output differ from the input could cause the tabs to keep overwriting each other."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not used)", "frontend": "100% of requested flows pass; 3 low-priority data/consistency issues"},
+  "seed_data_creation": "None. Each Playwright context used the app's own Start > sample or the onboarding flow in fresh localStorage. TEST_ text was only entered into that throwaway browser storage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use http://localhost:3000. Each browser_automation call is a fresh context: clear localStorage, then click start-sample-btn. Read guest tokens with JSON.parse(localStorage.getItem('berdua-demo-v1')).guests. Sample funnel: 10 sent / 8 opened / 5 responded; filters Belum 4, Terkirim 2, Dibuka 3, Menjawab 5; 4 wishes. For cross-tab, use page.context.new_page(): storage events update the planner live. Own-data onboarding: fill onboarding-name-a/b, then click onboarding-next-btn until /app."
+}

@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only E2E test of the Berkas Nikah feature (/app/fitur/berkas) using Playwright at http://localhost:3000, on mobile 390px and desktop 1920. Every flow in the request passed with no page errors. Checked: Home feature-berkas shows '4/15 lengkap'. The sample hero shows 41% and 4/15, with Andra 4/7, Rina 4/7 and Berdua 1/8. Doc totals per religion are Islam 15, Kristen 12, Katolik 15, Hindu 11, Buddha 11 and Konghucu 11, and the office info changes with the religion. Checks are kept per religion (Katolik checks stay after switching to Islam and back, and after a reload). Pills, hero, group counts and filters all update. The Situasi flags add and remove conditional rows (muda adds izin-ortu, cerai adds akta-cerai, domisili toggles rekomendasi), going from 15 to 17 and back. Notes save and show. Custom docs: an empty title is blocked with a toast; a new doc appears in the chosen group with the 'Tambahan' badge, can be checked, shows in every religion and can be deleted. The share preview lists each doc with ✅/⬜ and per-person ✓/✗; copy shows a toast and the wa.me link is encoded. Data persists after reload. Own-data mode starts at 0% (0/14). Both empty states work. Header reset restores the sample.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Berkas", "issues": ["Several sonner toasts stack at once (e.g. religion switches plus add), which briefly covers the hero. Minor.", "The Konghucu chip is cut off at 390px and on the desktop column. It can be reached by horizontal scroll, but there is no hint that the row scrolls. Minor."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: 'Bayar PNBP nikah di luar KUA' (islam:pnbp) is always required, so couples who marry at the KUA for free can never reach 100%. Consider adding a 'Nikah di luar KUA' flag (cond).",
+    "Optional: documents shared across religions (KTP, KK, akta) are keyed per religion, so switching religion resets their progress. Consider a shared key for the common PRIBADI docs.",
+    "Optional: custom docs cannot be edited after creation (the dialog only offers note and delete), and delete has no confirmation."
+  ],
+  "critical_code_review_comments": [
+    "The code is clean and small: Berkas.jsx has 119 lines and the components are split. The store actions are immutable and removeBerkasCustom also drops the doc's check entry.",
+    "The CONDITIONAL doc id 'wna' is the same as the flag key 'wna'. It works now but is fragile.",
+    "DocDialog's useEffect depends on [open, doc] with exhaustive-deps disabled. This is acceptable."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "Only localStorage in the browser test contexts. The TEST_ custom docs were deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use http://localhost:3000. Each browser_automation call opens a fresh context, so click start-sample-btn inside every script. Sample Berkas values: 41%, 4/15, domisili ON. Own-data mode gives 0/14 in Islam. Reset flow: header-reset-btn → reset-confirm-btn. Custom doc ids are generated; read them from the last berkas-row-* in the group."
+}

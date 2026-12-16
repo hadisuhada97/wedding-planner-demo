@@ -1,0 +1,29 @@
+{
+  "summary": "Stage 5 (Konsep Nikah) frontend-only E2E with Playwright on http://localhost:3000 (no frontend/.env exists, so there is no REACT_APP_BACKEND_URL). Tested at 390px, 768px and 1920px, each run starting from fresh localStorage. PASSED: navigation from start-sample-btn, tile-konsep (6/15) and feature-konsep (6/15) to /app/fitur/konsep. Hero: done 6, headline 'Garden party · Sunda', 4 sudah fix, 2 didiskusikan, 3 palette swatches 'Sage & krem'. 15 cards in groups 6/4/5 with headers 5/6, 0/4, 1/5 ditentukan; choices and Fix/Diskusi badges match the seed. Filters show 15/9/2/4, and filtered results work (9/2/4 cards). Empty state konsep-empty shows after clearing both diskusi items. Dialog: tip and option chips; saving with no choice shows a toast and keeps the dialog open; chip + note + diskusi saves and counts update live (7, 4 fix, 3 diskusi, filters 8/3/4). A custom value overrides the chip (chip is deselected) and is saved; reopening shows the custom value in the input and the note prefilled. Clear button only appears on decided items and removes the choice and badge. Vendor link shows count + budget (venue 3 vendors · Rp 32 jt, baju 1 · Rp 9 jt) and goes to /app/fitur/vendor. Changing warna updates the hero palette. Clearing tema shows the headline 'Belum ada tema · Sunda'. Data persists after reload, and Home tile/feature update to 7/15. Share: preview lists all 15 categories in 3 groups with diskusi/note text, the wa.me text decodes to exactly the preview, the WhatsApp button is green rgb(37,163,90), and copy shows a toast with matching clipboard text. Own-data mode: 0/15, 'Belum ada tema', 0/0 counts, filters 15/15/0/0, no undefined/NaN, share preview uses the onboarding names. Seserahan and Home regression: renders with no page errors. FOUND: 1 functional bug in the custom input and 1 layout bug on wider viewports.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "KonsepDialog custom input", "issue": "If typed text passes through a value equal to a suggestion chip, the input clears in the middle of typing. isCustom = choice && !options.includes(choice), and the input value is isCustom ? f.choice : ''. Reproduction: in Dress code, type 'Batik keluarga'. After 'Batik' the input becomes empty, and the saved choice is 'keluarga'. The same happens with Adat 'Jawa Timur', Hiburan, and so on. Fix: keep a separate customText state, or only switch to chip mode when a chip is clicked.", "selector": "[data-testid=konsep-custom-input]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Konsep page at viewport >=768px (tablet/desktop)", "issues": ["Konsep.jsx line 50 uses 'grid md:grid-cols-2'. That breakpoint follows the viewport, but the app shell is a fixed ~430px column. At 768/1920 each card is ~160-194px wide, so the title wraps to 3 lines ('Adat / & / budaya'), choices truncate to 'Su…', 'P', 'C', and the Diskusi badge overlaps the 'Waktu acara' title. Fix: remove md:grid-cols-2 and use one column, like every other page. It is the only md:grid-cols in pages."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix the KonsepDialog custom input clearing when the typed text matches a chip (use a separate custom text state).",
+    "Remove md:grid-cols-2 from the Konsep card grid (Konsep.jsx:50); cards are squished inside the 430px shell on tablet/desktop."
+  ],
+  "critical_code_review_comments": [
+    "KonsepHero/selectors count Object.values(state.konsep), not KONSEP_DEFS keys. This is fine now, but stray keys in storage would inflate konsepDone (could exceed 15).",
+    "AppStore load migration: defaultKonsep(s.konsepDone > 0). konsepDone is never stored in state (it is derived), so older sample saves migrate to {} instead of the sample konsep. Use s.mode === 'sample' as migrateSeserahan does.",
+    "KonsepDialog returns null as soon as def becomes null, so the Radix close animation is skipped. Minor."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~92% (all requested flows pass; 1 input bug, 1 layout bug)"},
+  "seed_data_creation": "None. TEST_ values were used only in isolated browser localStorage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use http://localhost:3000 because frontend/.env is missing. Each browser_automation call has fresh storage: clear localStorage and click start-sample-btn. Sample konsep: adat Sunda, tema Garden party, warna Sage & krem (fix), waktu and lokasi (diskusi), katering (fix). Retest: type 'Batik keluarga' in the dresscode custom input and check the full text is saved; check card width at 1920 is about the full shell width."
+}

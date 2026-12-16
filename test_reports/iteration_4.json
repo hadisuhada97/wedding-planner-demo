@@ -1,0 +1,33 @@
+{
+  "summary": "Stage 4 (Seserahan & hantaran) frontend-only E2E via Playwright at 390px mobile and 1920px desktop, each run starting from fresh localStorage + start-sample-btn. Passed: navigation from feature-seserahan and tile-seserahan to /app/fitur/seserahan; hero numbers match the seed math (projected Rp 10,7 jt = 2,385k spent + 8,350k unbought estimates; spent Rp 2,4 jt; remaining Rp 8,4 jt; 5/19 dibeli; 'Hemat Rp 15 rb'; target Rp 12 jt, 'Masih ada ruang Rp 1,3 jt'); tabs 14/5; filter counts (14/10/4/1, hantaran Dikemas 1); group subtotals; empty state. Buy dialog: price prefilled with the estimate, date set to today, by-B and store saved, counters update (6/19, Dibeli 5, 'Lebih Rp 35 rb'), row shows '+Rp 50 rb dari perkiraan', empty price shows the 'Isi harga belinya dulu' toast. Kemas only appears on bought items and the Dikemas count updates. Unbuy shows a toast with 'Urungkan', and undo brings back price, by, store, date and packed. CRITICAL check passed: after buy, unbuy and undo, state.transactions and state.categories are exactly the same, and the /app/budget and /app/tabungan page text is unchanged. Add (validation toast, hantaran kind, Lainnya, qty 2, note), edit unbought (no price fields), edit bought (price/by/store prefilled and saved, spent updates), delete. Ideas list leaves out items already in the list, add button is disabled until something is picked, 'Tambahkan 2 barang' adds 2 items, and reopening leaves them out. Target dialog: 5 jt turns the status red 'melebihi target' (rgb 185,56,56); match rounds up to 11.700.000. Share: preview for all and for hantaran only, wa.me href decodes to the exact preview, copy toast shows and the clipboard matches. Data persists after reload, and Home feature/tile show 6/19. Home, Budget, Tabungan and Checklist render with no page errors. Found 2 persistence bugs in migrateSeserahan and 1 design issue.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AppStore.migrateSeserahan (target)", "issue": "Setting the seserahan target to 0 (clearing seserahan-budget-input) saves and shows Rp 0. After a reload it goes back to Rp 12 jt (or the auto-computed value), because the check `if (!s.seserahanBudget)` treats 0 as missing. Fix: `if (s.seserahanBudget == null)`.", "selector": "[data-testid='seserahan-budget']", "priority": "MEDIUM"},
+      {"component": "AppStore.migrateSeserahan (list)", "issue": "If the user deletes every seserahan and hantaran item (state.seserahan = []), the next reload re-seeds the full default list (14 or 19 items), because `!s.seserahan.some(x => 'estimate' in x)` is true for an empty array. Deleted data comes back. Fix: only re-seed when the list is missing, or non-empty with legacy items: `if (!s.seserahan || (s.seserahan.length && !s.seserahan.some(...)))`.", "selector": "[data-testid='seserahan-kind-tabs-seserahan']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Seserahan share dialog (also the Rundown ShareDialog)", "issues": ["The WhatsApp button (seserahan-share-wa-btn) shows as rose/maroon, not WhatsApp green. `${btnPrimary} bg-[#25A35A]` conflicts with bg-berdua-rose, and the rose class wins in the CSS order. Use tailwind-merge (cn(btnPrimary, 'bg-[#25A35A] hover:bg-[#1e8a4c]')) or a separate class string."]},
+      {"screen": "BuyDialog", "issues": ["The date field is a native input type=date, not a shadcn Calendar (same as in earlier stages)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix migrateSeserahan: `if (s.seserahanBudget == null)` instead of `!s.seserahanBudget`, so a 0 target persists.",
+    "Fix migrateSeserahan: don't re-seed when state.seserahan is an empty array (deleted items come back after reload).",
+    "Make the WhatsApp button green in ShareListDialog and rundown/ShareDialog by using cn() (tailwind-merge) so bg-[#25A35A] overrides bg-berdua-rose.",
+    "(Low) Decide whether 'estimate' is per unit or a total. itemCost/seserahanStats ignore qty (qty 2 at Rp 150 rb counts as Rp 150 rb), but defaultSeserahanBudget multiplies estimate*qty. Make these the same, or label the field 'Perkiraan total'."
+  ],
+  "critical_code_review_comments": [
+    "Inconsistent qty handling: defaultSeserahanBudget uses estimate*qty, but itemCost and seserahanStats don't use qty.",
+    "Share preview header always says 'Daftar seserahan ...', even when 'Hantaran saja' is selected. Minor wording.",
+    "The IdeasDialog success toast uses picked.length, which is fine because the ideas are already filtered. No issue found with the undo logic (buySeserahan + packed restore)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~95% (all requested flows pass; 2 reload/migration edge-case bugs)"},
+  "seed_data_creation": "None. TEST_ items were created and deleted inside isolated browser localStorage only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each browser_automation call starts with fresh localStorage, so click start-sample-btn first. Get item ids from JSON.parse(localStorage['berdua-demo-v1']).seserahan by name (e.g. Mukena = unbought Ibadah, Kemeja batik = bought+packed hantaran). Toasts: [data-sonner-toast]; undo is the 'Urungkan' button. Idea testids are seserahan-idea-<slug>, e.g. sajadah-pria, tasbih. Retest: set the target to 0 and reload; delete all items and reload."
+}

@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only E2E test of the Mood Board feature (5 Playwright runs, 390px plus a check at 1920px). Every requested flow passes. Sample start gives 8 pins, '6/15 konsep', '4 favorit', the storage text and a 3-image cover. Home feature-moodboard shows '8 foto', or 'Kosong' in own-data mode. Sections follow KONSEP_DEFS order with '{n} foto' and a 2-column masonry. Filters all/fav/{key} show correct counts, ?k= preselects a filter, and ?k=rias / ?k=hiburan show mood-empty. Upload: a 3000x2000 JPG and a 400x600 PNG gave previews; the category default followed the filter (dekor / hiburan); progress showed, then the toast '2 foto ditambahkan'. Pins appeared in the chosen section as data:image/jpeg; the big one was downscaled to 1280x853. Only metadata goes to localStorage, the images go to IndexedDB, and both survive a reload. A corrupt .jpg gave the error toast. Fav toggles on cards and in the viewer update hero and filter counts. Viewer prev/next wraps around and the i/n position is right. The download link is present. Changing the category and caption moves the pin to the new section. Delete needs a second click ('Yakin hapus?'), then removes the pin, and this survives a reload. On Konsep, cards show konsep-photos-{key} 'n inspirasi'. The dialog's konsep-mood-link shows thumbnails and goes to the filtered moodboard. Header reset clears IndexedDB (0 entries), and a new sample start gives 8 pins with no uploads left. Own-data mode starts with an empty board and the empty state. No console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MoodBoard pick()", "issue": "Non-image files (e.g. .txt picked via 'All files') are silently dropped with no feedback. A corrupt file with an image MIME type does show the error toast, but a non-image type never reaches UploadDialog, so no toast appears.", "selector": "[data-testid='mood-file-input']", "priority": "LOW"},
+      {"component": "PinViewer in Favorit filter", "issue": "Un-favoriting in the viewer while filter=fav removes the pin from the list. The viewer then quietly jumps to the next pin (pos becomes 1/3 with another photo's caption), so the user can't undo and may edit the wrong photo.", "selector": "[data-testid='mood-viewer-fav']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mood Board hero", "issues": ["mood-storage showed '74 KB terpakai' before and after uploading 2 photos and after reload. navigator.storage.estimate is coarse or stale here, so the number may look wrong to users. Consider adding up the dataUrl lengths in IndexedDB instead."]},
+      {"screen": "Upload order", "issues": ["Multi-file upload puts pins in reverse order of selection, because each add() prepends. Minor."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: show a toast when picked files are filtered out as non-images in MoodBoard.pick",
+    "Optional: in the viewer, keep the current pin visible (or close the viewer) when un-favoriting under the Favorit filter",
+    "Optional: compute the storage size from IndexedDB contents instead of navigator.storage.estimate"
+  ],
+  "critical_code_review_comments": [
+    "actions.start/reset call clearImages() without awaiting it. The race is harmless today (new state has no imgIds), but an upload made right after a reset could in theory be wiped by a clear that is still pending.",
+    "Download of the sample Unsplash pins: the download attribute is ignored for cross-origin URLs, so it opens a new tab instead of downloading. Acceptable.",
+    "The imageStore tx() opens a new IndexedDB connection for each call and never closes it. Consider caching the db promise."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% of requested flows pass; 2 low-priority UX edge cases"},
+  "seed_data_creation": "None. Test images were generated in /tmp (big.jpg 3000x2000, small.png, corrupt.jpg, doc.txt). All data lives in isolated browser storage only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use http://localhost:3000 because frontend/.env is missing. Before each run, clear localStorage and delete the IndexedDB 'berdua-media', then click start-sample-btn. Sample section order: warna, lokasi, busanaAkad, katering, dekor, undangan. Test images are in /tmp/big.jpg, /tmp/small.png and /tmp/corrupt.jpg (regenerate them with PIL if missing). The reset flow is header-reset-btn → reset-confirm-btn."
+}
